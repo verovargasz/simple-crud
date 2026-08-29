@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Simple-Crud")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa18647c222cb51f15e6339ef7dcd0fd7060595e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83e112e1eb97ce1645210fdf19b6fdd66be20a52")]
 [assembly: System.Reflection.AssemblyProductAttribute("Simple-Crud")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Simple-Crud")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
