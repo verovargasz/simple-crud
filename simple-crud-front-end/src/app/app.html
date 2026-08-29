@@ -68,7 +68,7 @@
     min-height: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-products: center;
     padding: 1rem;
     box-sizing: inherit;
     position: relative;
@@ -103,14 +103,14 @@
   .pill-group {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    align-products: start;
     flex-wrap: wrap;
     gap: 1.25rem;
   }
 
   .pill {
     display: flex;
-    align-items: center;
+    align-products: center;
     --pill-accent: var(--bright-blue);
     background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
     color: var(--pill-accent);
@@ -155,7 +155,7 @@
 
   .social-links {
     display: flex;
-    align-items: center;
+    align-products: center;
     gap: 0.73rem;
     margin-top: 1.5rem;
   }
@@ -238,21 +238,21 @@
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
       <div class="pill-group">
-        @for (item of [
+        @for (product of [
           { title: 'Explore the Docs', link: 'https://angular.dev' },
           { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
           { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
           { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
           { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
           { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
+        ]; track product.title) {
           <a
             class="pill"
-            [href]="item.link"
+            [href]="product.link"
             target="_blank"
             rel="noopener"
           >
-            <span>{{ item.title }}</span>
+            <span>{{ product.title }}</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               height="14"

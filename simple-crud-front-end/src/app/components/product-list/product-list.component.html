@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Products</h1>
+    <div class="header-actions">
+      <span class="product-count" *ngIf="!loading">{{ products.length }} product{{ products.length !== 1 ? 's' : '' }}</span>
+      <button class="btn" (click)="loadProducts()">↻ Refresh</button>
+      <a class="btn btn-primary" routerLink="/products/new">+ Add product</a>
+    </div>
+  </div>
+
+  <div class="msg msg-ok" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="msg msg-err" *ngIf="error">{{ error }}</div>
+
+  <p class="empty" *ngIf="loading">Loading...</p>
+  <p class="empty" *ngIf="!loading && products.length === 0">No products yet. <a routerLink="/products/new">Add one.</a></p>
+
+  <div class="card" *ngFor="let product of products">
+    <div class="card-header">
+      <div class="card-info">
+        <div class="card-title">
+          {{ product.name }}
+          <span class="badge badge-active" *ngIf="product.active">Active</span>
+          <span class="badge badge-inactive" *ngIf="!product.active">Inactive</span>
+          <span class="badge badge-cat" *ngIf="product.category">{{ product.category }}</span>
+        </div>
+        <div class="card-meta">#{{ product.productId }}<span *ngIf="product.description"> · {{ product.description }}</span></div>
+      </div>
+      <div class="card-actions">
+        <span class="product-price">${{ product.price | number:'1.2-2' }}</span>
+        <a class="btn" [routerLink]="['/products', product.productId, 'edit']">Edit</a>
+        <button class="btn btn-danger" (click)="deleteProduct(product.productId!)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

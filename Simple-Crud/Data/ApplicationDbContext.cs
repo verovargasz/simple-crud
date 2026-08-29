@@ -9,6 +9,6 @@ public class ApplicationDbContext : DbContext
     {
         
     }
-    public DbSet<Item> Items { get; set; }
+    public DbSet<Product> Products { get; set; }
     
 }

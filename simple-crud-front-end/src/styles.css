@@ -19,7 +19,7 @@ body {
 .page-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-products: center;
   margin-bottom: 1.5rem;
 }
 
@@ -27,11 +27,11 @@ h1 { font-size: 22px; font-weight: 500; }
 
 .header-actions {
   display: flex;
-  align-items: center;
+  align-products: center;
   gap: 8px;
 }
 
-.item-count {
+.product-count {
   font-size: 13px;
   color: #888;
   margin-right: 4px;
@@ -78,7 +78,7 @@ h1 { font-size: 22px; font-weight: 500; }
 .card-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-products: flex-start;
 }
 
 .card-title {
@@ -94,13 +94,13 @@ h1 { font-size: 22px; font-weight: 500; }
 
 .card-actions {
   display: flex;
-  align-items: center;
+  align-products: center;
   gap: 8px;
   flex-shrink: 0;
   margin-left: 1rem;
 }
 
-.item-price {
+.product-price {
   font-size: 15px;
   font-weight: 500;
   color: #0f6e56;
@@ -168,7 +168,7 @@ input:focus { outline: none; border-color: #1a1a1a; }
 
 .checkbox-label {
   display: flex;
-  align-items: center;
+  align-products: center;
   gap: 8px;
   font-size: 14px;
   color: #1a1a1a;

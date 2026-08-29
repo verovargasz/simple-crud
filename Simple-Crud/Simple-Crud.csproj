@@ -7,16 +7,16 @@
         <RootNamespace>WebApplication1</RootNamespace>
     </PropertyGroup>
 
-    <ItemGroup>
+    <ProductGroup>
       <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.5">
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
-    </ItemGroup>
+    </ProductGroup>
 
-    <ItemGroup>
+    <ProductGroup>
       <_ContentIncludedByDefault Remove="Views\Home\Index.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Home\Privacy.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Shared\Error.cshtml" />
@@ -24,6 +24,6 @@
       <_ContentIncludedByDefault Remove="Views\Shared\_ValidationScriptsPartial.cshtml" />
       <_ContentIncludedByDefault Remove="Views\_ViewImports.cshtml" />
       <_ContentIncludedByDefault Remove="Views\_ViewStart.cshtml" />
-    </ItemGroup>
+    </ProductGroup>
 
 </Project>

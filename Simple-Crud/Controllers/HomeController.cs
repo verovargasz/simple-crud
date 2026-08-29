@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
 using WebApplication1.Models.entities;
@@ -17,67 +18,76 @@ public class HomeController : Controller
     }
 
     [HttpGet]
-    public IActionResult GetItems()
+    public IActionResult GetProducts()
     {
-        var items = _context.Items.ToList();
-        return Ok(items);
+        var products = _context.Products
+            .Include(i => i.Photos) 
+            .ToList();
+        return Ok(products);
     }
 
-    [HttpGet("{id}")]
-    public IActionResult GetItem(int id)
+    [HttpGet("{id:guid}")]
+    public IActionResult GetProduct(Guid id)
     {
-        var item = _context.Items.Find(id);
-        return Ok(item);
+        var product = _context.Products
+            .Include(i => i.Photos)
+            .FirstOrDefault(i => i.ProductId == id);
+        if (product == null) return NotFound(new { Status = "Error", Message = "Product not found" });
+        return Ok(product);
     }
 
     [HttpPost]
-    public IActionResult PostItem(Item item)
+    public IActionResult PostProduct(Product product)
     {
-        _context.Items.Add(item);
+        _context.Products.Add(product);
         _context.SaveChanges();
-        return Ok(item);
+        return Ok(product);
     }
 
-    [HttpPut("{id}")]
-    public IActionResult PutItem(Item item)
+    [HttpPut("{id:guid}")]
+    public IActionResult PutProduct(Guid id,Product product)
     {
-        var itemToUpdate = _context.Items.Find(item.ItemId);
-        if (itemToUpdate == null)
+        var productToUpdate = _context.Products
+            .Include(i => i.Photos)
+            .FirstOrDefault(i => i.ProductId == id);
+        if (productToUpdate == null)
         {
             var notResponseFound = new
             {
                 Status = "Error",
-                Message = "Item not found"
+                Message = "Product not found"
             };
             return NotFound(notResponseFound);
         }
         else
         {
-            itemToUpdate.Name = item.Name;
-            itemToUpdate.Price = item.Price;
-            itemToUpdate.Description = item.Description;
-            itemToUpdate.Active = item.Active;
-            itemToUpdate.Category = item.Category;
-            return Ok(itemToUpdate);
+            productToUpdate.Name = product.Name;
+            productToUpdate.Price = product.Price;
+            productToUpdate.Description = product.Description;
+            productToUpdate.Active = product.Active;
+            productToUpdate.Category = product.Category;
+            productToUpdate.Photos = product.Photos;
+            _context.SaveChanges(); 
+            return Ok(productToUpdate);
         }
     }
 
     [HttpDelete("{id}")]
-    public IActionResult DeleteItem(int id)
+    public IActionResult DeleteProduct(int id)
     {
-        var item = _context.Items.Find(id);
-        if (item != null)
+        var product = _context.Products.Find(id);
+        if (product != null)
         {
-            _context.Items.Remove(item);
+            _context.Products.Remove(product);
             _context.SaveChanges();
-            return Ok(item);
+            return Ok(product);
         }
         else
         {
             var notResponseFound = new
             {
                 Status = "Error",
-                Message = "Item not found"
+                Message = "Product not found"
             };
             return NotFound(notResponseFound);
         }

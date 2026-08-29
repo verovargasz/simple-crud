@@ -12,7 +12,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
         .AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddDbContext<ApplicationDbContext>(options => 
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ItemPortal")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProductPortal")));
 
 var app = builder.Build();
 
