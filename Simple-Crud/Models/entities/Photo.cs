@@ -9,6 +9,6 @@ public class Photo
     public string Url { get; set; } // Path or storage URL of the image
     
     // Foreign key and navigation property back to parent
-    public int ProductID { get; set; }
+    public Guid ProductID { get; set; }
     public Product Product { get; set; }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Simple-Crud.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83e112e1eb97ce1645210fdf19b6fdd66be20a52")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be49cff472d3e7a33161a4028129506f8dadb7f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Simple-Crud.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Simple-Crud.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

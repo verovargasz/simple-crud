@@ -66,14 +66,18 @@ public class HomeController : Controller
             productToUpdate.Description = product.Description;
             productToUpdate.Active = product.Active;
             productToUpdate.Category = product.Category;
+
+            _context.RemoveRange(productToUpdate.Photos);
+            _context.AddRange(product.Photos);
             productToUpdate.Photos = product.Photos;
+            
             _context.SaveChanges(); 
             return Ok(productToUpdate);
         }
     }
 
     [HttpDelete("{id}")]
-    public IActionResult DeleteProduct(int id)
+    public IActionResult DeleteProduct(Guid id)
     {
         var product = _context.Products.Find(id);
         if (product != null)
@@ -82,15 +86,12 @@ public class HomeController : Controller
             _context.SaveChanges();
             return Ok(product);
         }
-        else
-        {
-            var notResponseFound = new
+        var notResponseFound = new
             {
                 Status = "Error",
                 Message = "Product not found"
             };
-            return NotFound(notResponseFound);
-        }
+        return NotFound(notResponseFound);
     }
 
 }
